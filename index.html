@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>전자기학 첫걸음</title>
+<meta name="claude:search" content="전자기학을 처음 배우는 대학생을 위한 한국어 학습 사이트. 벡터부터 맥스웰 방정식까지 12개 단원을 쉬운 설명, 직접 움직이는 시뮬레이션, 풀이 예제, 퀴즈로 공부하고 공식집, 모의시험, 오답노트로 시험을 준비한다. 노란 바탕에 전기력선 그림이 있는 화면. Electromagnetism study guide, physics course, E&M exam prep.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#151515,#f0eee8);--mute:light-dark(#5b5b58,#aeaca5);--soft:light-dark(#f3f3ef,#222427);--line:light-dark(#d9d9d2,#3a3d41);--y:light-dark(#ffd21f,#e8bb16);--pos:light-dark(#cc1f2b,#ff7373);--neg:light-dark(#1450c8,#85aeff);--ok:light-dark(#0b7a3b,#5fd08d);--k:#151515}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3{font-family:"Do Hyeon","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:30px}h3{font-size:23px}p{margin:0 0 1em}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border:2px solid var(--ink);background:none;border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:500;line-height:1.3}
+button.main,.btn.main{background:var(--ink);color:var(--bg)}button:hover,.btn:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--neg);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:0 0 1.2em}th,td{text-align:start;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}th{font-weight:700;border-color:var(--ink)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin:.7em 0 1em}.katex{font-size:1.12em}
+@media(max-width:700px){table{font-size:14.5px}.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:4px 0}.stack td:first-child{font-weight:700}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--k);color:#fff}
+#top .wrap{display:flex;align-items:center;gap:4px 20px;min-height:56px}#top b{font:400 21px "Do Hyeon",sans-serif;white-space:nowrap}
+#top a{text-decoration:none;white-space:nowrap}#top nav{display:flex;margin-left:auto;overflow-x:auto}#top nav a{padding:14px 11px;font-size:15.5px}#top nav a[aria-current]{color:#ffd21f;font-weight:700}
+@media(max-width:560px){#top .wrap{flex-wrap:wrap;padding-top:8px;gap:0}#top nav{margin:0 -11px;width:calc(100% + 22px)}#top nav a{padding:10px 11px}}
+</style>
+<header id="top"><div class="wrap"><a href="#home"><b>전자기학 첫걸음</b></a><nav aria-label="주 메뉴"><a href="#home">단원</a><a href="#formulas">공식집</a><a href="#exam">모의시험</a><a href="#wrong">오답노트</a></nav></div></header>
+
+<style>
+#hero{background:var(--y);color:var(--k);overflow:hidden}#hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 24px;align-items:center}
+#hero .txt{padding-block:44px}#hero p{max-width:30em;margin:18px 0 24px;font-size:17.5px}#hero .btn{border-color:var(--k)}#hero .main{background:var(--k);color:#fff}
+#hero .acts{display:flex;flex-wrap:wrap;gap:10px}#heroc{width:100%;height:clamp(300px,42vw,480px);display:block;cursor:grab;-webkit-mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .txt{padding-block:32px 12px}#heroc{width:calc(100% + 40px);margin-inline:-20px;-webkit-mask:none;mask:none}}
+#list{padding-block:48px}.part{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:8px 24px;padding-block:22px;border-top:2px solid var(--ink)}
+.part a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 8px;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}.part a:first-child{padding-top:4px}.part a:last-child{border:0}
+.part a:hover strong{text-decoration:underline;text-underline-offset:4px}.part i{font:400 26px/1.2 "Do Hyeon",sans-serif}.part strong{font-size:19px;line-height:1.4}.part span{grid-column:2/-1;color:var(--mute);line-height:1.6}.part em{font-style:normal;font-weight:700;color:var(--ok);font-size:15px}
+@media(max-width:760px){.part{grid-template-columns:minmax(0,1fr)}}
+#prog{display:flex;align-items:center;gap:16px;margin-bottom:28px}#prog div{flex:1;height:12px;background:var(--soft);border:1px solid var(--line)}#prog div i{display:block;height:100%;background:var(--y)}
+#how{background:var(--soft);padding-block:44px}#how .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:20px}#how p{margin:8px 0 0}@media(max-width:760px){#how .g{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<div id="v-home">
+<section id="hero"><div class="wrap"><div class="txt"><h1>전자기학, 화살표부터 차근차근</h1><p>벡터를 잊어버렸어도 괜찮아요. 전하 하나에서 시작해 맥스웰 방정식 네 줄을 읽을 수 있을 때까지, 앞 단원만 알면 다음 단원이 이해되도록 이었습니다.</p><div class="acts"><a class="btn main" id="go" href="#math">첫 단원 시작</a><a class="btn" href="#exam">모의시험 보기</a></div></div><canvas id="heroc" tabindex="0" role="img" aria-label="양전하와 음전하 사이의 전기력선. 전하를 끌어서 옮길 수 있습니다."></canvas></div></section>
+<section id="list" class="wrap"><div id="prog"></div><div id="parts"></div></section>
+<section id="how"><div class="wrap"><h2>시험까지 이렇게 쓰세요</h2><div class="g"><div><h3>처음 볼 때</h3><p>단원 순서대로 읽고, 실험을 한 번씩 만져 본 뒤 예제를 직접 풀어 보세요. 풀이는 한 단계씩 열립니다.</p></div><div><h3>복습할 때</h3><p>공식집에서 식을 가리고 이름만 보고 떠올려 보세요. 숫자가 바뀌는 계산 문제로 손을 풉니다.</p></div><div><h3>시험 직전</h3><p>모의시험으로 섞어 풀고, 틀린 문제만 모인 오답노트를 비우세요. 각 단원의 "자주 하는 실수"도 다시 읽습니다.</p></div></div></div></section>
+</div>
+
+<style>
+#chh{background:var(--y);color:var(--k)}#chh .wrap{padding-block:34px}#chh small{font-size:16px;font-weight:500}#chh h1{margin:4px 0 14px}#chh p{font-size:19px;line-height:1.65;max-width:42em;margin:0;font-weight:500}
+#chb{display:grid;grid-template-columns:220px minmax(0,760px);gap:clamp(24px,5vw,72px);padding-block:32px 64px}
+#side{position:sticky;top:76px;align-self:start;font-size:15px;line-height:1.4}#side a{display:block;padding:8px 0 8px 12px;text-decoration:none;border-left:3px solid var(--line)}#side a[aria-current]{border-color:var(--ink);font-weight:700}#side a.d::after{content:" ✓";color:var(--ok)}
+@media(max-width:900px){#chb{grid-template-columns:minmax(0,1fr)}#side{display:none}}
+#chm>section{margin-bottom:44px}#chm h2{margin-bottom:16px}#chm h3{margin:30px 0 10px}#chm li{margin-bottom:6px}#chm ul,#chm ol{padding-left:1.3em}
+.sim{background:var(--soft);margin-inline:calc(-1*clamp(0px,2vw,20px));padding:16px clamp(12px,2vw,20px) 18px;border-radius:8px}.sim canvas{display:block;width:100%;border-radius:4px;background:var(--bg)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 24px;margin-top:14px}.ctl label{display:block;font-size:15px}.ctl label span{display:flex;justify-content:space-between;gap:8px}.ctl output{font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--ink);margin:0}select,input[type=text],input[type=search]{min-height:44px;border:2px solid var(--ink);border-radius:6px;background:var(--bg);padding:6px 12px;width:100%;font-size:16px}
+.out{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.out div{font-size:14.5px;color:var(--mute);line-height:1.4}.out b{display:block;font-size:20px;color:var(--ink);font-variant-numeric:tabular-nums}
+.fx{border-top:2px solid var(--ink);padding:14px 0 6px}.fx h3{margin:0!important}.fx p{margin:0 0 6px}.fx .sy{color:var(--mute);font-size:15px;display:flex;flex-wrap:wrap;gap:2px 22px}
+.step{padding:8px 0 8px 16px;border-left:3px solid var(--y);margin-bottom:8px}
+.qz{border-top:1px solid var(--line);padding:20px 0}.qz>p{font-weight:700;margin-bottom:12px}.qz .op{display:grid;gap:8px}.qz .op button{justify-content:flex-start;text-align:left;border:1px solid var(--mute);font-weight:400}.qz .op button[aria-pressed=true]{outline:2px solid var(--ink)}.qz .op .r{border:2px solid var(--ok);font-weight:700}.qz .op .r::after{content:"정답";margin-left:auto;padding-left:12px;color:var(--ok)}.qz .op .x{border:2px solid var(--pos)}.qz .op .x::after{content:"내 답";margin-left:auto;padding-left:12px;color:var(--pos)}.qz button:disabled{cursor:default;opacity:1;text-decoration:none}.ex{margin:12px 0 0}.ex b.g{color:var(--ok)}.ex b.b{color:var(--pos)}
+.num form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.num input{width:190px!important}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:2px solid var(--ink);padding-top:24px}
+</style>
+<div id="v-ch" hidden><div id="chh"><div class="wrap"></div></div><div id="chb" class="wrap"><nav id="side" aria-label="단원 목록"></nav><article id="chm"></article></div></div>
+
+<style>
+.page{padding-block:40px 72px}.page>p{max-width:44em}.bar{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 28px;align-items:end}.bar label{flex:1 1 220px;max-width:340px}
+#fl{columns:2;column-gap:48px}#fl .fx{break-inside:avoid}#fl .fx a{font-size:15px;color:var(--mute)}@media(max-width:820px){#fl{columns:1}}
+.cover{display:flex;width:100%;min-height:72px;margin:8px 0;border:2px dashed var(--mute);color:var(--mute)}
+#exq{max-width:780px}#score{background:var(--y);color:var(--k);padding:20px 24px;margin-bottom:20px;max-width:780px}#score b{font:400 40px/1.1 "Do Hyeon",sans-serif;display:block}
+#wq{max-width:780px}
+</style>
+<div id="v-formulas" class="wrap page" hidden><h1>공식집</h1><p>식을 가리고 이름과 쓰임만 보고 떠올려 보세요. 가린 칸을 누르면 하나씩 열립니다.</p>
+<div class="bar"><label>찾기<input type="search" id="fs" placeholder="예: 전위, 솔레노이드"></label><button id="fh" aria-pressed="false">식 모두 가리기</button></div><div id="fl"></div>
+<h2 style="margin:44px 0 12px">자주 쓰는 상수</h2><table id="ct"></table></div>
+<div id="v-exam" class="wrap page" hidden><h1>모의시험</h1><p>여러 단원의 문제를 섞어 냅니다. 채점하면 틀린 문제가 오답노트에 쌓여요.</p>
+<div class="bar"><label>범위<select id="er"></select></label><label>문제 수<select id="en"><option value="10">10문제</option><option value="20">20문제</option><option value="99">범위 전체</option></select></label><button class="main" id="eb">새 시험 시작</button></div><div id="score" hidden aria-live="polite"></div><div id="exq"></div></div>
+<div id="v-wrong" class="wrap page" hidden><h1>오답노트</h1><p id="wi"></p><div id="wq"></div></div>
+</main>
+<style>footer{background:var(--k);color:#fff;padding-block:28px;font-size:15px}footer p{margin:0;max-width:52em}</style>
+<footer><div class="wrap"><p>학습 기록과 오답은 지금 쓰는 브라우저에만 저장됩니다. 교재마다 기호와 범위가 조금씩 다르니 시험 전에는 수업 자료와 함께 확인하세요.</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="util.js"></script><script src="content1.js"></script><script src="content2.js"></script><script src="sims.js"></script><script src="app.js"></script>
+</body></html>
